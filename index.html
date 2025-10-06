@@ -1,0 +1,168 @@
+<section id="homepage" class="section">
+    <div class="typewriter">
+        <h1>My Dearest Tanya,</h1>
+        <h1>Happy 4th Anniversary!</h1>
+        <p>Here's a little journey through our beautiful years together.</p>
+    </div>
+</section>
+
+<section id="our-song" class="section">
+    <h2>Our Song</h2>
+    <img id="album-art" src="https://via.placeholder.com/300x300.png?text=Diljaniya+Album+Art" alt="Custom Album Art for Diljaniya">
+    <audio id="audio-player" src="path/to/diljaniya.mp3"></audio>
+    <div id="lyrics">
+        <p>Lyrics will appear here as the song plays...</p>
+    </div>
+    <button onclick="playSong()">Play Our Song</button>
+    <button id="gemini-button">✨ Why is this our perfect song? ✨</button>
+    <div id="gemini-response" style="margin-top: 20px; padding: 15px; background-color: #eee; border-radius: 5px; display: none;"></div>
+</section>
+
+<section id="photo-album" class="section">
+    <h2>Our Photo Album</h2>
+    <img id="main-photo" src="https://via.placeholder.com/800x500.png?text=Our+First+Adventure" alt="Main Photo">
+    <p id="caption">The day our adventure began</p>
+    <div class="thumbnails">
+        <img src="https://via.placeholder.com/80x80.png?text=Flower+1" onclick="changePhoto('https://via.placeholder.com/800x500.png?text=Our+First+Adventure', 'The day our adventure began')">
+        <img src="https://via.placeholder.com/80x80.png?text=Flower+2" onclick="changePhoto('https://via.placeholder.com/800x500.png?text=Exploring+the+World', 'Exploring the world with you.')">
+        <img src="https://via.placeholder.com/80x80.png?text=Flower+3" onclick="changePhoto('https://via.placeholder.com/800x500.png?text=Another+Beautiful+Memory', 'Another beautiful memory we created.')">
+    </div>
+</section>
+
+<section id="my-letter" class="section">
+    <h2>A Letter to My Love</h2>
+    <p>My Dearest Tanya,</p>
+    <p>Four years. It feels like a lifetime and yet, just a moment. A lifetime of love, laughter, and learning, and a moment because every day with you feels as fresh and exciting as the first. When I look back at our journey, my heart is filled with an overwhelming sense of gratitude and joy...</p>
+    <p>...[The rest of the heartfelt letter would continue here]...</p>
+    <p>With all my love, forever and always,</p>
+    <p>Rajat</p>
+</section>
+
+<section id="rose-for-each-reason" class="section">
+    <h2>A Rose For Each Reason I Love You</h2>
+    <p>Click on the floating roses to see a reason why I love you.</p>
+    <div id="rose-container"></div>
+</section>
+
+<section id="quiz" class="section">
+    <h2>How Well Do You Know Us?</h2>
+    <div id="quiz-container"></div>
+    <button onclick="submitQuiz()">Submit Answers</button>
+    <p id="quiz-result"></p>
+</section>
+
+<script>
+    // Our Song
+    const audioPlayer = document.getElementById('audio-player');
+    const albumArt = document.getElementById('album-art');
+    const lyricsContainer = document.getElementById('lyrics');
+    const lyrics = {
+        3: "First line of Diljaniya...",
+        8: "Second line of the song...",
+        15: "And so on...",
+    };
+
+    function playSong() {
+        if (audioPlayer.paused) {
+            audioPlayer.play();
+            albumArt.classList.add('playing');
+        } else {
+            audioPlayer.pause();
+            albumArt.classList.remove('playing');
+        }
+    }
+
+    audioPlayer.addEventListener('timeupdate', function() {
+        const currentTime = Math.floor(this.currentTime);
+        if (lyrics[currentTime]) {
+            lyricsContainer.innerHTML = `<p>${lyrics[currentTime]}</p>`;
+        }
+    });
+
+    // Gemini AI Integration
+    document.getElementById('gemini-button').addEventListener('click', async () => {
+        const geminiResponseContainer = document.getElementById('gemini-response');
+        geminiResponseContainer.style.display = 'block';
+        geminiResponseContainer.innerText = 'Thinking of a romantic analysis...';
+
+        const API_KEY = 'YOUR_GOOGLE_AI_API_KEY'; // IMPORTANT: Replace with your actual API key
+
+        // This is a placeholder for the actual Gemini API call.
+        // You would need to use the Google AI JavaScript SDK to make this work.
+        // For demonstration, a pre-written response is used.
+        setTimeout(() => {
+            geminiResponseContainer.innerText = "The song 'Diljaniya' is perfect for you and Rajat because its melody captures the beautiful journey of your love, and the lyrics resonate with the deep connection and cherished moments you've shared over the past four years. It's a testament to a love that is both passionate and tender.";
+        }, 2000);
+    });
+
+
+    // Our Photo Album
+    function changePhoto(imageUrl, captionText) {
+        document.getElementById('main-photo').src = imageUrl;
+        document.getElementById('caption').innerText = captionText;
+    }
+
+    // A Rose For Each Reason
+    const roseContainer = document.getElementById('rose-container');
+    const reasons = [
+        "Your beautiful smile",
+        "Your kind heart",
+        "The way you laugh",
+        "Your intelligence and wit",
+        "How you always support me",
+        "Your incredible cooking",
+        "Our shared dreams",
+        "Your adventurous spirit"
+    ];
+
+    reasons.forEach((reason, index) => {
+        const rose = document.createElement('div');
+        rose.classList.add('rose');
+        rose.style.left = `${Math.random() * 90}%`;
+        rose.style.top = `${Math.random() * 80}%`;
+        rose.onclick = () => alert(reason);
+        roseContainer.appendChild(rose);
+    });
+
+    // How Well Do You Know Us? Quiz
+    const quizContainer = document.getElementById('quiz-container');
+    const questions = [
+        {
+            question: "Where was our first date?",
+            answers: { a: "A cozy cafe", b: "A movie theater", c: "A walk in the park" },
+            correctAnswer: "a"
+        },
+        {
+            question: "What is my favorite color on you?",
+            answers: { a: "Red", b: "Blue", c: "Yellow" },
+            correctAnswer: "b"
+        }
+    ];
+
+    questions.forEach((q, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.classList.add('question');
+        let answersHtml = '';
+        for (const option in q.answers) {
+            answersHtml += `
+                <label>
+                    <input type="radio" name="question${index}" value="${option}">
+                    ${q.answers[option]}
+                </label>
+            `;
+        }
+        questionDiv.innerHTML = `<p>${q.question}</p>${answersHtml}`;
+        quizContainer.appendChild(questionDiv);
+    });
+
+    function submitQuiz() {
+        let score = 0;
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="question${index}"]:checked`);
+            if (selected && selected.value === q.correctAnswer) {
+                score++;
+            }
+        });
+        document.getElementById('quiz-result').innerText = `You scored ${score} out of ${questions.length}!`;
+    }
+</script>
